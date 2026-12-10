@@ -35,6 +35,8 @@ Everything changeable lives in [`src/config.ts`](src/config.ts):
 
 Copy is in [`src/i18n/en.ts`](src/i18n/en.ts) and [`src/i18n/ar.ts`](src/i18n/ar.ts). Transformations are listed in [`src/data/transformations.ts`](src/data/transformations.ts) (pairs get a slider, singles get the "Result" frame).
 
+**Testimonials:** add real client messages to [`src/data/testimonials.ts`](src/data/testimonials.ts) (format is documented at the top of the file). Chat screenshots go in `public/img/voices/`. The "In their words" section appears on Home (after the transformations) and on Results once the list has at least one entry; it stays hidden while empty.
+
 ## Run
 
 ```bash

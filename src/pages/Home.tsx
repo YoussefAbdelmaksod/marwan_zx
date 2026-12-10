@@ -1,3 +1,4 @@
+import Voices from '../components/Voices'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Btn from '../components/Btn'
 import Faq from '../components/Faq'
@@ -329,6 +330,7 @@ export default function Home() {
       </section>
 
       <Proof />
+      <Voices compact />
       <System />
 
       <section className="stats wrap" data-stagger>
@@ -400,9 +402,9 @@ export default function Home() {
             <h2 className="h-xl" data-split>
               {t.coachTeaser.title}
             </h2>
-            <blockquote className="cteaser-quote" data-scrub-words>
-              “{t.coachTeaser.quote}”
-            </blockquote>
+            <p className="cteaser-quote" data-scrub-words>
+              {t.coachTeaser.quote}
+            </p>
             <p data-reveal="up">{t.coachTeaser.body}</p>
             <Btn to="/coach" variant="line">
               {t.coachTeaser.cta}

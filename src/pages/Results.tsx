@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Btn from '../components/Btn'
+import Voices from '../components/Voices'
 import Frame from '../components/Frame'
 import Lightbox from '../components/Lightbox'
 import Marquee from '../components/Marquee'
@@ -70,6 +71,8 @@ export default function Results() {
       <div className="bands bands--flat" aria-hidden="true">
         <Marquee items={t.marquee} variant="dark" />
       </div>
+
+      <Voices />
 
       <section className="posters wrap">
         <h2 className="h-xl" data-split>
