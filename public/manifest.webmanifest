@@ -1,0 +1,9 @@
+{
+  "name": "Marwan ZX — Online Coaching",
+  "short_name": "Marwan ZX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#fa6400",
+  "icons": [{ "src": "/img/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}
