@@ -998,7 +998,7 @@ html:not(.has-cursor) .cursor {
   font-family: var(--f-display);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(4rem, 15.5vw, 16rem);
+  font-size: clamp(1.6rem, 9.4vw, 10rem);
   line-height: 0.8;
   white-space: nowrap;
   text-align: center;
@@ -1006,7 +1006,7 @@ html:not(.has-cursor) .cursor {
 }
 [dir='rtl'] .footer-giant {
   line-height: 1.2;
-  font-size: clamp(3.4rem, 13vw, 13rem);
+  font-size: clamp(2.6rem, 10vw, 10rem);
 }
 .footer-giant span {
   position: relative;

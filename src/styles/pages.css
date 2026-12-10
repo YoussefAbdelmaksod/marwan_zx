@@ -78,8 +78,8 @@
   font-family: var(--f-display);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: clamp(5.2rem, 15.5vw, 15rem);
-  line-height: 0.8;
+  font-size: clamp(4.6rem, 11.2vw, 11.6rem);
+  line-height: 0.82;
   letter-spacing: -0.02em;
   display: flex;
   flex-direction: column;
@@ -327,7 +327,7 @@
   }
   .hero-title {
     grid-row: 2;
-    font-size: clamp(4.2rem, 22vw, 9rem);
+    font-size: clamp(3.6rem, 19vw, 8rem);
     margin-top: 10px;
   }
   [dir='rtl'] .hero-title {
@@ -1747,7 +1747,7 @@ main.is-bare {
     padding: 14px 12px;
   }
   .footer-giant {
-    font-size: 17vw;
+    font-size: 9vw;
   }
 }
 @media (min-width: 601px) and (max-width: 1080px) {
