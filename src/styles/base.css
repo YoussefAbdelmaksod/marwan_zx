@@ -1056,3 +1056,18 @@ html:not(.has-cursor) .cursor {
     animation: none;
   }
 }
+
+/* Keep the nav readable over bright photos before it turns solid on scroll. */
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -36px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.82), rgba(10, 10, 11, 0));
+  transition: opacity 0.4s;
+}
+.nav.is-scrolled::before,
+.nav.is-open::before {
+  opacity: 0;
+}

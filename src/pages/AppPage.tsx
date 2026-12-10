@@ -169,7 +169,7 @@ export default function AppPage() {
           <h2 className="h-xl" data-split>
             {a.galleryTitle}
           </h2>
-          <span className="mono">{a.gallerySub} →</span>
+          <span className="mono">{a.gallerySub} {lang === 'ar' ? '←' : '→'}</span>
         </div>
         <div className="agal-track">
           {STORE.map((s, i) => (

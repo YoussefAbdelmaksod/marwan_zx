@@ -104,7 +104,7 @@ function Hero() {
             MARWAN
           </span>
           <div className="hero-photo" data-depth="-10">
-            <img src="/img/coach/hero-cut.webp" alt="Coach Marwan Abozaid" width={1100} height={1097} fetchPriority="high" />
+            <img src="/img/coach/hero-cut.webp" alt="Coach Marwan Abozaid" width={1028} height={1600} fetchPriority="high" />
           </div>
           <div className="hero-plate">
             <b>{h.plateName}</b>
@@ -191,7 +191,7 @@ function Proof() {
         <div className="proof-side">
           <p data-reveal="up">{t.proof.sub}</p>
           <TLink to="/results" className="link-arrow mono">
-            {t.proof.all} →
+            {t.proof.all} {lang === 'ar' ? '←' : '→'}
           </TLink>
         </div>
       </div>
@@ -374,7 +374,7 @@ export default function Home() {
         <PricingCards term={pricing.term} cur={pricing.cur} />
         <div className="pkg-more">
           <TLink to="/programs" className="link-arrow mono">
-            {t.packages.compare} →
+            {t.packages.compare} {lang === 'ar' ? '←' : '→'}
           </TLink>
         </div>
       </section>

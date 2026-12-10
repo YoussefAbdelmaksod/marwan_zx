@@ -6,7 +6,7 @@ import { TLink } from './Transition'
 
 /** Mobile-first bottom bar that appears after the hero and hides on the application page. */
 export default function StickyCta() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { pathname } = useLocation()
   const [show, setShow] = useState(false)
 
@@ -28,7 +28,7 @@ export default function StickyCta() {
         {t.common.sticky} · <b className="mono">{INTAKE.total - INTAKE.taken}</b>
       </span>
       <TLink to="/apply" className="sticky-btn" tabIndex={show ? 0 : -1}>
-        {t.common.apply} →
+        {t.common.apply} {lang === 'ar' ? '←' : '→'}
       </TLink>
     </div>
   )

@@ -83,7 +83,7 @@ export default function Coach() {
           <div className="co-hero-visual">
             <div className="co-frame" aria-hidden="true" />
             <figure className="co-photo">
-              <img src="/img/coach/portrait.webp" alt="Coach Marwan Abozaid" width={1200} height={1197} fetchPriority="high" />
+              <img src="/img/coach/portrait.webp" alt="Coach Marwan Abozaid" width={1200} height={1600} fetchPriority="high" />
             </figure>
             <div className="co-badge">
               <img src="/img/brand/mark.webp" alt="" width={40} height={40} />
@@ -107,7 +107,7 @@ export default function Coach() {
 
       <section className="co-story wrap">
         <figure className="co-story-photo" data-reveal="clip">
-          <img src="/img/coach/solo-12.webp" alt="Coach Marwan Abozaid" loading="lazy" />
+          <img src="/img/coach/photo-arms.webp" alt="Coach Marwan Abozaid" loading="lazy" />
           <figcaption className="mono">MZX / {c.badge}</figcaption>
         </figure>
         <div className="co-story-body">

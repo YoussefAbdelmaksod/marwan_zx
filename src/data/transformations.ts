@@ -40,7 +40,18 @@ export const transformations: Transformation[] = [
 
 export const posters = ['/img/t/poster11.webp', '/img/t/poster10.webp', '/img/t/poster12.webp']
 /** Coach Marwan on his own. */
-export const coachSolo = ['/img/coach/solo-11.webp', '/img/coach/solo-10.webp', '/img/coach/solo-05.webp', '/img/coach/solo-16.webp', '/img/coach/solo-28.webp']
+export const coachSolo = [
+  '/img/coach/photo-flex.webp',
+  '/img/coach/photo-point.webp',
+  '/img/coach/photo-mirror.webp',
+  '/img/coach/photo-full.webp',
+  '/img/coach/solo-11.webp',
+  '/img/coach/solo-10.webp',
+  '/img/coach/solo-05.webp',
+  '/img/coach/solo-16.webp',
+  '/img/coach/photo-arms.webp',
+  '/img/coach/solo-28.webp',
+]
 
 /** Coach Marwan with the people he coaches (real photos). */
 export const coachWithClients: { img: string; cap: 'stage' | 'gym' | 'team' }[] = [

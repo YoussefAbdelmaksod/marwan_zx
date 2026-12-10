@@ -158,7 +158,7 @@
 }
 .hero-photo {
   position: absolute;
-  inset: 0;
+  inset: 6% 0 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -169,8 +169,8 @@
   max-width: 118%;
   object-fit: contain;
   object-position: bottom;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0, #000 84%, transparent 100%);
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55)) contrast(1.04);
 }
 .hero-plate {
@@ -240,16 +240,16 @@
   font-size: 0.66rem;
 }
 .hero-chip--a {
-  top: 34%;
-  inset-inline-start: 4%;
+  top: 50%;
+  inset-inline-start: 0;
 }
 .hero-chip--b {
-  top: 24%;
+  top: 34%;
   inset-inline-end: 0;
 }
 .hero-chip--c {
-  bottom: 30%;
-  inset-inline-start: 0;
+  bottom: 18%;
+  inset-inline-start: 4%;
 }
 .chip-ic {
   display: grid;
@@ -2090,7 +2090,7 @@ main.is-bare {
 }
 .co-lineup figure {
   margin: 0;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border: 1px solid var(--line);
   transition: transform 0.6s var(--ease), border-color 0.4s;
@@ -2402,9 +2402,9 @@ main.is-bare {
   .inside-shot {
     display: block;
     grid-column: 1 / -1;
-    width: min(260px, 70%);
+    width: min(220px, 62%);
     margin-inline: auto;
-    border-radius: 26px;
+    border-radius: 24px;
     border: 1px solid var(--line-2);
   }
   .week-loop {
@@ -2414,5 +2414,144 @@ main.is-bare {
 @media (max-width: 560px) {
   .week-loop {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ═════════════ Responsive pass 2 ═════════════ */
+@media (max-width: 900px) {
+  .footer {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+/* Comparison table: stack each feature above its three plan values on phones. */
+@media (max-width: 700px) {
+  .cmp-scroll {
+    overflow: visible;
+  }
+  .cmp-table {
+    min-width: 0;
+    display: block;
+  }
+  .cmp-table thead,
+  .cmp-table tbody {
+    display: block;
+  }
+  .cmp-table thead {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 2;
+  }
+  .cmp-table tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cmp-table thead th:first-child {
+    display: none;
+  }
+  .cmp-table thead th {
+    font-size: 1.05rem;
+    padding: 12px 6px;
+  }
+  .cmp-table th[scope='row'] {
+    grid-column: 1 / -1;
+    padding: 16px 14px 4px;
+    border-bottom: 0;
+    color: var(--ink);
+    font-size: 0.9rem;
+  }
+  .cmp-table td {
+    padding: 8px 6px 16px;
+    font-size: 0.82rem;
+  }
+  .cmp-yes {
+    width: 26px;
+    height: 26px;
+  }
+}
+/* iOS zooms into inputs smaller than 16px. */
+@media (max-width: 900px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+/* Results: filters follow the nav when it hides on scroll. */
+.wall-filters {
+  transition: top 0.6s var(--ease);
+}
+body:has(.nav.is-hidden) .wall-filters {
+  top: 10px;
+}
+/* Results on phones: single results two-up, sliders full width. */
+@media (max-width: 600px) {
+  .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wall-cell--pair {
+    grid-column: 1 / -1;
+  }
+  .wall-cell:not(.wall-cell--pair) .frame {
+    padding: 7px;
+  }
+  .wall-cell:not(.wall-cell--pair) .frame-head {
+    font-size: 0.56rem;
+    gap: 4px;
+  }
+  .wall-cell:not(.wall-cell--pair) .frame-tag {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .wall-cell:not(.wall-cell--pair) .frame-stamp {
+    bottom: 8px;
+    inset-inline-start: 8px;
+    font-size: 0.58rem;
+  }
+  .wall-cell:not(.wall-cell--pair) .frame-stamp b,
+  .wall-cell:not(.wall-cell--pair) .frame-stamp em {
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 600px) {
+  .ahero-orbit {
+    display: none;
+  }
+  .ahero-visual {
+    min-height: 0;
+    padding-block: 20px 40px;
+  }
+  .ahero-visual > .phone.ahero-phone--back {
+    width: 40vw;
+    top: 14%;
+    opacity: 0.4;
+  }
+}
+@media (max-width: 900px) {
+  .co-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 36px;
+  }
+  .co-facts li {
+    padding: 16px 12px;
+    gap: 4px;
+  }
+  .co-facts b {
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+  }
+  .co-facts span {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 600px) {
+  .hero-chip--a {
+    top: 62%;
+    inset-inline-start: 2%;
+  }
+  .hero-chip--b {
+    top: 2%;
+    inset-inline-end: 2%;
   }
 }
