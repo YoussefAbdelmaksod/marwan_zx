@@ -29,14 +29,18 @@ function Hero() {
       const splits = lines.map((l) => SplitText.create(l, { type: rtl ? 'words' : 'chars' }))
       gsap.set('.hero-chip, .hero-sub, .hero-ctas, .hero-kicker, .hero-scroll', { autoAlpha: 0 })
       gsap.set(splits.flatMap((s) => (rtl ? s.words : s.chars)), { yPercent: 115 })
-      gsap.set('.hero-photo', { clipPath: 'inset(100% 0% 0% 0%)' })
-      gsap.set('.hero-photo img', { scale: 1.35 })
+      gsap.set('.hero-photo', { autoAlpha: 0, yPercent: 14 })
+      gsap.set('.hero-slab', { scaleY: 0 })
+      gsap.set('.hero-name', { autoAlpha: 0, yPercent: 20 })
+      gsap.set('.hero-plate', { autoAlpha: 0, x: 30 * dirSign() })
 
       introDone.then(() => {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
         splits.forEach((s, i) => tl.to(rtl ? s.words : s.chars, { yPercent: 0, duration: 1.2, stagger: rtl ? 0.08 : 0.035 }, i * 0.12))
-        tl.to('.hero-photo', { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0.1)
-          .to('.hero-photo img', { scale: 1, duration: 1.8 }, 0.1)
+        tl.to('.hero-slab', { scaleY: 1, duration: 1.2, ease: 'expo.inOut' }, 0)
+          .to('.hero-name', { autoAlpha: 1, yPercent: 0, duration: 1.4 }, 0.3)
+          .to('.hero-photo', { autoAlpha: 1, yPercent: 0, duration: 1.6 }, 0.35)
+          .to('.hero-plate', { autoAlpha: 1, x: 0, duration: 1 }, 1.1)
           .to('.hero-kicker', { autoAlpha: 1, duration: 0.8 }, 0.5)
           .fromTo('.hero-chip', { autoAlpha: 0, y: 30, scale: 0.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.9, stagger: 0.12, ease: 'back.out(1.8)' }, 0.9)
           .fromTo('.hero-sub, .hero-ctas', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1 }, 0.8)
@@ -48,7 +52,9 @@ function Hero() {
       gsap.to('.hero-line--1', { xPercent: -12 * s, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
       gsap.to('.hero-line--2', { xPercent: 18 * s, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
       gsap.to('.hero-line--3', { xPercent: -8 * s, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
-      gsap.to('.hero-visual', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to('.hero-photo img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to('.hero-slab', { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to('.hero-name', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true } })
       gsap.to('.hero-ring', { rotate: 360, duration: 24, ease: 'none', repeat: -1 })
     }, el)
 
@@ -93,9 +99,16 @@ function Hero() {
         </h1>
 
         <div className="hero-visual">
-          <div className="hero-photo" data-depth="-12">
-            <img src="/img/coach/hero.webp" alt="Coach Marwan Abozaid" width={400} height={826} fetchPriority="high" />
-            <span className="hero-photo-tag mono">MZX / 001</span>
+          <div className="hero-slab" aria-hidden="true" />
+          <span className="hero-name" aria-hidden="true">
+            MARWAN
+          </span>
+          <div className="hero-photo" data-depth="-10">
+            <img src="/img/coach/hero-cut.webp" alt="Coach Marwan Abozaid" width={1100} height={1097} fetchPriority="high" />
+          </div>
+          <div className="hero-plate">
+            <b>{h.plateName}</b>
+            <small className="mono">{h.plateRole}</small>
           </div>
           <svg className="hero-ring" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
@@ -395,7 +408,7 @@ export default function Home() {
       <section className="cteaser">
         <div className="wrap cteaser-grid">
           <div className="cteaser-img" data-reveal="clip">
-            <img src="/img/coach/c4.webp" alt="Coach Marwan Abozaid" loading="lazy" data-parallax="0.2" />
+            <img src="/img/coach/solo-11.webp" alt="Coach Marwan Abozaid" loading="lazy" data-parallax="0.2" />
           </div>
           <div className="cteaser-copy">
             <span className="kicker mono">{t.coachTeaser.kicker}</span>

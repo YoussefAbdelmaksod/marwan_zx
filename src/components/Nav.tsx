@@ -6,11 +6,11 @@ import Btn from './Btn'
 import { TLink, useTransition } from './Transition'
 
 const LINKS = [
-  { to: '/', key: 'home', img: '/img/coach/hero.webp' },
+  { to: '/', key: 'home', img: '/img/coach/portrait.webp' },
   { to: '/programs', key: 'programs', img: '/img/t/poster11.webp' },
   { to: '/results', key: 'results', img: '/img/t/p3-after.webp' },
   { to: '/app', key: 'app', img: '/img/app/screen6.webp' },
-  { to: '/coach', key: 'coach', img: '/img/coach/c4.webp' },
+  { to: '/coach', key: 'coach', img: '/img/coach/solo-12.webp' },
 ] as const
 
 export default function Nav() {

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import Btn from '../components/Btn'
 import FinalCta from '../components/FinalCta'
 import Phone from '../components/Phone'
@@ -17,14 +17,23 @@ export default function AppPage() {
   useTitle(t.meta.app)
   const ref = useRef<HTMLDivElement>(null)
   const tilt = useRef<HTMLDivElement>(null)
-  const [hover, setHover] = useState(0)
+  const [heroScreen, setHeroScreen] = useState(0)
+  const [step, setStep] = useState(0)
   useScrollFx(ref, [lang])
+
+  // Hero phone cycles through the real app screens.
+  useEffect(() => {
+    if (reduced()) return
+    const id = window.setInterval(() => setHeroScreen((i) => (i + 1) % a.features.length), 2600)
+    return () => window.clearInterval(id)
+  }, [a.features.length])
 
   useLayoutEffect(() => {
     const el = ref.current!
     const ctx = gsap.context(() => {
       if (reduced()) return
       gsap.from('.ahero-phone', { y: 200, rotate: 12, opacity: 0, duration: 1.6, ease: 'expo.out', delay: 0.2 })
+      gsap.from('.ahero-phone--back', { y: 260, rotate: -20, opacity: 0, duration: 1.8, ease: 'expo.out', delay: 0.35 })
       gsap.from('.ahero-orbit span', { scale: 0, opacity: 0, duration: 1, stagger: 0.08, ease: 'back.out(2)', delay: 0.6 })
       // Pinned, drag-free horizontal gallery of the store screens.
       const mm = gsap.matchMedia()
@@ -32,6 +41,10 @@ export default function AppPage() {
         const track = el.querySelector<HTMLElement>('.agal-track')!
         const dist = () => track.scrollWidth - innerWidth + 60
         gsap.to(track, { x: () => -dist() * dirSign(), ease: 'none', scrollTrigger: { trigger: '.agal', start: 'top top', end: () => `+=${dist()}`, pin: true, scrub: 0.6, invalidateOnRefresh: true } })
+      })
+      // Scroll story: the sticky phone follows the feature in view.
+      gsap.utils.toArray<HTMLElement>('.inside-step').forEach((st, i) => {
+        ScrollTrigger.create({ trigger: st, start: 'top 55%', end: 'bottom 55%', onToggle: (self) => self.isActive && setStep(i) })
       })
       gsap.utils.toArray<HTMLElement>('.tablet').forEach((tb, i) => {
         gsap.fromTo(tb, { y: 100 + i * 40, rotate: i % 2 ? 4 : -4 }, { y: -40, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.tabs', start: 'top bottom', end: 'bottom top', scrub: true } })
@@ -82,36 +95,71 @@ export default function AppPage() {
         </div>
         <div className="ahero-visual" onPointerMove={onTilt} onPointerLeave={offTilt}>
           <div className="ahero-orbit" aria-hidden="true">
-            <span>EN</span>
-            <span>عربي</span>
-            <span>kcal</span>
-            <span>PR</span>
+            {a.orbit.map((o) => (
+              <span key={o}>{o}</span>
+            ))}
           </div>
+          <Phone className="ahero-phone--back" screens={['screen8']} eager />
           <div className="ahero-tilt" ref={tilt}>
-            <Phone className="ahero-phone" screens={a.features.map((f) => f.img)} active={hover} />
+            <Phone className="ahero-phone" screens={a.features.map((f) => f.img)} active={heroScreen} eager />
+          </div>
+          <div className="ahero-dots" aria-hidden="true">
+            {a.features.map((f, i) => (
+              <i key={f.img} className={i === heroScreen ? 'on' : ''} />
+            ))}
           </div>
         </div>
       </header>
 
-      <section className="feats wrap">
-        <div className="feats-grid">
-          {a.features.map((f, i) => (
-            <button
-              key={f.t}
-              className={`feat ${hover === i ? 'is-on' : ''}`}
-              onMouseEnter={() => setHover(i)}
-              onFocus={() => setHover(i)}
-              onClick={() => setHover(i)}
-              data-reveal="up"
-              data-delay={(i % 4) * 0.06}
-            >
-              <span className="feat-n mono">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{f.t}</h3>
-              <p>{f.d}</p>
-              <span className="feat-thumb" aria-hidden="true">
-                <img src={`/img/app/${f.img}.webp`} alt="" loading="lazy" />
-              </span>
-            </button>
+      <section className="inside wrap">
+        <div className="inside-head">
+          <span className="kicker mono">{a.insideKicker}</span>
+          <h2 className="h-xl" data-split>
+            {a.insideTitle}
+          </h2>
+        </div>
+        <div className="inside-grid">
+          <div className="inside-stage" aria-hidden="true">
+            <Phone screens={a.features.map((f) => f.img)} active={step} />
+            <span className="inside-count mono">
+              {String(step + 1).padStart(2, '0')} / {String(a.features.length).padStart(2, '0')}
+            </span>
+          </div>
+          <ol className="inside-steps">
+            {a.features.map((f, i) => (
+              <li key={f.t} className={`inside-step ${step === i ? 'is-on' : ''}`}>
+                <span className="inside-n mono">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{f.t}</h3>
+                  <p>{f.d}</p>
+                </div>
+                <img className="inside-shot" src={`/img/app/${f.img}.webp`} alt={f.t} loading="lazy" />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="week wrap">
+        <div className="sec-head">
+          <span className="kicker mono">{a.weekKicker}</span>
+          <h2 className="h-xl" data-split>
+            {a.weekTitle}
+          </h2>
+        </div>
+        <div className="week-loop" data-stagger>
+          {a.week.map((w, i) => (
+            <article className="week-card" key={w.t}>
+              <header>
+                <span className="mono">{w.d}</span>
+                <b>{String(i + 1).padStart(2, '0')}</b>
+              </header>
+              <h3>{w.t}</h3>
+              <p>{w.x}</p>
+              <div className="week-shot">
+                <img src={`/img/app/${w.img}.webp`} alt="" loading="lazy" />
+              </div>
+            </article>
           ))}
         </div>
       </section>

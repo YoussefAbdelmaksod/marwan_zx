@@ -35,7 +35,22 @@ export const transformations: Transformation[] = [
   { id: '25', kind: 'single', img: T('s25'), tag: 'build' },
   { id: '26', kind: 'single', img: T('sc9'), tag: 'cut' },
   { id: '27', kind: 'single', img: T('s24'), tag: 'build' },
+  { id: '28', kind: 'single', img: T('sc1'), tag: 'build', focus: '50% 25%' },
 ]
 
 export const posters = ['/img/t/poster11.webp', '/img/t/poster10.webp', '/img/t/poster12.webp']
-export const coachShots = ['/img/coach/c4.webp', '/img/coach/c1.webp', '/img/coach/c3.webp', '/img/coach/c2.webp', '/img/coach/c5.webp']
+/** Coach Marwan on his own. */
+export const coachSolo = ['/img/coach/solo-11.webp', '/img/coach/solo-10.webp', '/img/coach/solo-05.webp', '/img/coach/solo-16.webp', '/img/coach/solo-28.webp']
+
+/** Coach Marwan with the people he coaches (real photos). */
+export const coachWithClients: { img: string; cap: 'stage' | 'gym' | 'team' }[] = [
+  { img: '/img/t/s19.webp', cap: 'stage' },
+  { img: '/img/t/s21.webp', cap: 'stage' },
+  { img: '/img/t/poster12.webp', cap: 'team' },
+  { img: '/img/t/s16.webp', cap: 'gym' },
+  { img: '/img/t/s05.webp', cap: 'gym' },
+  { img: '/img/t/poster11.webp', cap: 'team' },
+  { img: '/img/t/s09.webp', cap: 'gym' },
+  { img: '/img/t/s28.webp', cap: 'gym' },
+  { img: '/img/t/poster10.webp', cap: 'team' },
+]

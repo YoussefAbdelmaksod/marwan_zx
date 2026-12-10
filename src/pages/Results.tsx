@@ -8,7 +8,7 @@ import { posters, transformations, type Tag } from '../data/transformations'
 import { useScrollFx } from '../hooks/useScrollFx'
 import { useTitle } from '../hooks/useTitle'
 import { useI18n } from '../i18n/I18n'
-import { gsap, reduced, ScrollTrigger } from '../lib/motion'
+import { gsap, reduced, ScrollTrigger, scrollTo } from '../lib/motion'
 
 type Filter = 'all' | Tag
 
@@ -25,12 +25,18 @@ export default function Results() {
   const list = useMemo(() => (filter === 'all' ? transformations : transformations.filter((x) => x.tag === filter)), [filter])
   const filters: Filter[] = ['all', 'cut', 'build', 'stage']
 
-  // Animate grid on filter change (and on first view).
+  // Filter: every frame stays mounted (images stay loaded); hidden ones are display:none.
+  const pick = (f: Filter) => {
+    if (f === filter) return
+    setFilter(f)
+    const top = grid.current?.getBoundingClientRect().top ?? 0
+    if (top < 0) scrollTo(grid.current!.getBoundingClientRect().top + scrollY - 170)
+  }
   useLayoutEffect(() => {
-    const cells = grid.current?.querySelectorAll('.wall-cell')
-    if (!cells?.length) return
-    if (reduced()) return
-    const tw = gsap.fromTo(cells, { y: 60, opacity: 0, rotate: () => gsap.utils.random(-3, 3) }, { y: 0, opacity: 1, rotate: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04, onComplete: () => ScrollTrigger.refresh() })
+    const cells = grid.current?.querySelectorAll('.wall-cell:not([hidden])')
+    ScrollTrigger.refresh()
+    if (!cells?.length || reduced()) return
+    const tw = gsap.fromTo(cells, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, clearProps: 'transform,opacity,visibility' })
     return () => void tw.kill()
   }, [filter])
 
@@ -53,7 +59,7 @@ export default function Results() {
 
       <div className="wall-filters wrap" role="tablist" aria-label="Filter">
         {filters.map((f) => (
-          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>
+          <button key={f} role="tab" aria-selected={filter === f} className={filter === f ? 'on' : ''} onClick={() => pick(f)}>
             {r.filters[f]}
             <sup className="mono">{f === 'all' ? transformations.length : transformations.filter((x) => x.tag === f).length}</sup>
           </button>
@@ -61,11 +67,14 @@ export default function Results() {
       </div>
 
       <section className="wall wrap" ref={grid}>
-        {list.map((item) => (
-          <div className={`wall-cell ${item.kind === 'pair' ? 'wall-cell--pair' : ''}`} key={item.id}>
-            <Frame item={item} onOpen={() => setOpen(list.indexOf(item))} />
-          </div>
-        ))}
+        {transformations.map((item) => {
+          const shown = filter === 'all' || item.tag === filter
+          return (
+            <div className={`wall-cell ${item.kind === 'pair' ? 'wall-cell--pair' : ''}`} key={item.id} hidden={!shown}>
+              <Frame item={item} onOpen={() => setOpen(list.indexOf(item))} />
+            </div>
+          )
+        })}
       </section>
 
       <div className="bands bands--flat" aria-hidden="true">
@@ -85,7 +94,7 @@ export default function Results() {
             </div>
           ))}
         </div>
-        <div className="posters-cta" data-reveal="up">
+        <div className="posters-cta">
           <Btn to="/apply" size="lg">
             {r.cta}
           </Btn>
